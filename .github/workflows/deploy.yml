@@ -66,3 +66,11 @@ jobs:
             cd misskey && \
             docker compose -f compose.yml down && \
             docker compose -f compose.yml up -d --remove-orphans"
+
+      - name: Prune old images
+        run: |
+          ssh -i ~/.ssh/id_rsa \
+            -p ${{ secrets.KORURI_PORT }} \
+            -o StrictHostKeyChecking=no \
+            ${{ secrets.KORURI_USER }}@${{ secrets.KORURI_HOST }} \
+            "docker image prune -af"
